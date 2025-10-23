@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación</title>
+    <link rel="stylesheet" href="stayle.css">
+    <style>
+        body {
+            background-color: #D6A2E8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        .card {
+            background-color: #ffb3d9;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            width: 600px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-container {
+            width: 105%;
+            height: 400px; /* Ajustar el tamaño */
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .carousel-image.active {
+            opacity: 1;
+        }
+        h1 {
+            font-size: 55px;
+            font-weight: bold;
+            color: #d42a69;
+            font-family: 'Georgia', serif;
+        }
+        .verse {
+            font-size: 23px;
+            font-weight: bold;
+            color: #000000;
+            font-family: cursive;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+            font-family: cursive;
+            margin-bottom: 20px;
+        }
+        .bold {
+            font-weight: bold;
+            color: #000;
+        }
+        .button {
+            display: block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #ff4081;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+            font-family: 'Tahoma', sans-serif;
+        }
+        .button:hover {
+            background-color: #e6005c;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            width: 320px;
+            font-family: 'Courier New', monospace;
+            z-index: 20;
+        }
+
+        .modal::before, .modal::after {
+            content: "❤️💙💚💛🧡💜🤎🩷🩵❤️💙💚💛";
+            font-size: 20px;
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        .modal button {
+            margin-top: 12px;
+            padding: 8px 15px;
+            background-color: #ff4081;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+           
+        }
+    
+        .button-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espaciado entre botones */
+    margin-top: 15px;
+}
+
+@keyframes scaleEffect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+#countdown {
+    font-size: 28px; /* Tamaño más grande */
+    font-weight: bold;
+    color: #fff; /* Color base blanco */
+    background: linear-gradient(45deg, #0099ff, #ff0000, #ff8c00, #d900ff, #ff0095, #ff0000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Hace que el texto adopte el degradado */
+    animation: scaleEffect 1s infinite ease-in-out;
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+
+.floating-heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatHeart 3s linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-150px);
+        opacity: 0;
+    }
+}
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.8;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>¡Happy birthday!</h1>
+        <p class="verse">"Los momentos especiales se disfrutan mejor en compañía de quienes amamos.   Por favor, no le digas nada… ¡es
+            una sorpresa!"</p>
+
+        <div class="image-container">
+            <img class="carousel-image active" src="imagenes/imagen1.jpg" alt="Imagen 1">
+            <img class="carousel-image" src="imagenes/imagen3.jpg" alt="Imagen 2">
+            <img class="carousel-image" src="imagenes/imagen2.jpg" alt="Imagen 3">
+        </div>
+
+        <p><em>Ven a celebrar el cumpleaños de mi querida madre. Será un día especial lleno de amor y alegría. ¡No faltes!</em></p>
+        <div class="button-container">
+            <button class="button" onclick="openModal('infoModal')">Fecha y Hora</button>
+           <!--<button class="button" onclick="openModal('confirmModal')">Confirmar Asistencia</button>->
+        </div>
+        
+    </div>
+    
+   <!-- Modal de Información -->
+<div id="infoModal" class="modal">
+    <p><span class="bold">Fecha:</span> 23 de Octubre de 2025</p>
+    <p><span class="bold">Hora:</span> 12:58 PM</p>
+    <p><span class="bold">Lugar:</span> En casa</p>
+    <p><span class="bold">Faltan:</span></p>
+    <p id="countdown" style="font-size: 18px; font-weight: bold; color: #d60000;"></p>
+    <button onclick="closeModal('infoModal')">Cerrar</button>
+</div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmModal" class="modal">
+        <p><span class="bold">¡Por favor, confirma tu asistencia!</span></p>
+        <p>Confirma las asistencias, colocando solo sus nombres.</p>
+        <p>"Nos alegra saber que estarás con nosotros en este día tan especial." 🎉</p>
+        <button onclick="window.open('https://wa.link/txtxf8', '_blank')">Confirmar Asistencia en WhatsApp</button>
+        <button onclick="closeModal('confirmModal')">Cerrar</button>
+    </div>
+
+    <script>
+         function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+        if (modalId === 'infoModal') {
+            updateCountdown(); // Actualiza el contador al abrir el modal
+        }
+    }
+    function updateCountdown() {
+        const eventDate = new Date("October 23, 2025 23:58:00").getTime();
+
+        function calculateTime() {
+            const now = new Date().getTime();
+            const timeLeft = eventDate - now;
+
+            if (timeLeft <= 0) {
+                document.getElementById("countdown").innerHTML = "¡El evento ha comenzado!";
+                return;
+            }
+
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML = 
+                `${days} días, ${hours}h ${minutes}m ${seconds}s`;
+
+            createFloatingHeart(); // Genera un corazón cada segundo
+        }
+
+        calculateTime();
+        setInterval(calculateTime, 1000);
+    }
+
+    function createFloatingHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = "❤️"; // Puedes cambiarlo por otros emojis 💙💛💚💜
+        document.getElementById("infoModal").appendChild(heart);
+
+        const modal = document.getElementById("infoModal");
+        const x = Math.random() * modal.offsetWidth; // Posición aleatoria dentro del modal
+        heart.style.left = x + "px";
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000); // Elimina el corazón después de 3 segundos
+    }
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+    }
+
+        // Función para cambiar las imágenes en bucle infinito
+        let currentIndex = 0;
+        const images = document.querySelectorAll('.carousel-image');
+
+        function changeImage() {
+            images[currentIndex].classList.remove('active');
+            currentIndex = (currentIndex + 1) % images.length;
+            images[currentIndex].classList.add('active');
+        }
+
+        setInterval(changeImage, 3000); // Cambia la imagen cada 3 segundos
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            const colors = ["❤️", "💙", "💚", "💛", "🧡", "💜", "🤎", "🩷", "🩵"];
+            heart.innerHTML = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 200);
+    </script>
+</body>
+</html>
